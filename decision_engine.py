@@ -31,6 +31,10 @@ from typing import Any
 
 import numpy as np
 
+class InputError(Exception):
+    """Karar motoru giriş hatası."""
+    pass
+
 TOL = 1e-9
 MAX_ROWS = 2_000_000           # kesin taramada izin verilen en fazla dağılım sayısı
 CRITICALITY_LEVELS = ("CRITICAL", "HIGH", "MEDIUM", "LOW")
