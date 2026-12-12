@@ -1,0 +1,37 @@
+{
+  "policy_id": "RELAY-KDS-S1-POLICY-v3",
+  "description": "Relay KDS yönetişim politikası (YBS ile kilitlenen kurallar). scenario.json içindeki governance_rules alanlarını DEĞİŞTİRMEZ; onları tamamlayan ek kuralları ve modelleme kararlarını tanımlar.",
+  "risk_model": {
+    "supplier_risk_formula": "combined",
+    "formula_text": "Tedarikçi riski = 1 − güvenilirlik × (1 − rota riski). Sevkiyat ancak tedarikçi zamanında üretir VE rota aksamazsa gelir; iki olay bağımsız kabul edilir.",
+    "failure_meaning": "Riskli sevkiyat hedef ufuk (14 gün) içinde HİÇ gelmez kabul edilir (temkinli varsayım)."
+  },
+  "stock_model": {
+    "type": "lost_sales",
+    "text": "Stok eksiye düşmez. Stok bittiğinde üretim durur; duruş günleri telafi edilmez ve her gün için daily_stockout_penalty_usd işler."
+  },
+  "approval": {
+    "crisis_risk_threshold": 0.55,
+    "stockout_escalation_level": { "CRITICAL": 2, "HIGH": 1, "MEDIUM": 1, "LOW": 1 },
+    "unfilled_escalation_level": { "CRITICAL": 2, "HIGH": 1, "MEDIUM": 1, "LOW": 1 },
+    "criticality_urgency_gate": {
+      "CRITICAL": { "KRİTİK": 1, "UYARI": 1, "NORMAL": 0 },
+      "HIGH":     { "KRİTİK": 1, "UYARI": 1, "NORMAL": 0 },
+      "MEDIUM":   { "KRİTİK": 0, "UYARI": 0, "NORMAL": 0 },
+      "LOW":      { "KRİTİK": 0, "UYARI": 0, "NORMAL": 0 }
+    },
+    "portfolio_over_budget_level": 2,
+    "sla_minutes": { "0": 0, "1": 30, "2": 10 },
+    "override_undo_window_minutes": 30
+  },
+  "modeling": {
+    "credit_delayed_in_transit": false,
+    "as_is_decision_hours": 48
+  },
+  "kpi_targets": {
+    "stockout_rate_percent_max": 0,
+    "decision_time_minutes_max": 15,
+    "emergency_cost_deviation_percent_max": 18,
+    "autonomous_accuracy_percent_min": 85
+  }
+}
